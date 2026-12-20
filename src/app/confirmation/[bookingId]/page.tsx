@@ -18,6 +18,7 @@ import {
 
 import { requireRole } from "@/lib/auth/authorization";
 import { getBookingById } from "@/lib/data/bookings";
+import PrintConfirmationButton from "@/components/bookings/print-confirmation-button";
 
 interface ConfirmationPageProps {
   params: Promise<{
@@ -280,7 +281,7 @@ async function ConfirmationContent({
             {isPaid ? (
               <Link
                 href="/my-trips"
-                className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#176B58] px-6 py-4 font-semibold text-white transition hover:bg-[#103C34]"
+                className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#176B58] px-6 py-4 font-semibold text-white transition hover:bg-[#103C34] print:hidden"
               >
                 View My Trips
                 <ArrowRight size={18} />
@@ -288,23 +289,25 @@ async function ConfirmationContent({
             ) : (
               <Link
                 href={`/payment/${booking.id}`}
-                className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#176B58] px-6 py-4 font-semibold text-white transition hover:bg-[#103C34]"
+                className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#176B58] px-6 py-4 font-semibold text-white transition hover:bg-[#103C34] print:hidden"
               >
                 Continue to payment
                 <ArrowRight size={18} />
               </Link>
             )}
 
+            <PrintConfirmationButton />
+
             <Link
               href="/"
-              className="flex flex-1 items-center justify-center rounded-xl border border-[#176B58] px-6 py-4 font-semibold text-[#176B58] transition hover:bg-[#F0F5F1]"
+              className="flex flex-1 items-center justify-center rounded-xl border border-[#176B58] px-6 py-4 font-semibold text-[#176B58] transition hover:bg-[#F0F5F1] print:hidden"
             >
               Explore Grandway
             </Link>
           </div>
         </section>
 
-        <p className="mt-6 text-center text-xs text-gray-400">
+        <p className="mt-6 text-center text-xs text-gray-400 print:hidden">
           Thank you for choosing Grandway. Explore beyond.
         </p>
       </div>
