@@ -1195,3 +1195,315 @@ a:focus-visible {
     grid-template-columns: 1fr;
   }
 }
+
+/* Grandway interactive itinerary */
+
+@import "leaflet/dist/leaflet.css";
+
+.route-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.route-summary-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 20px;
+  background: var(--ivory);
+  border: 1px solid var(--border);
+  color: #9b7956;
+}
+
+.route-summary-item div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.route-summary-item span {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.route-summary-item strong {
+  color: var(--plum);
+  font-family: Georgia, serif;
+  font-size: 19px;
+  font-weight: 400;
+}
+
+.day-selector {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.day-selector button {
+  padding: 12px 22px;
+  background: var(--ivory);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 12px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.day-selector button.active {
+  background: var(--plum);
+  border-color: var(--plum);
+  color: white;
+}
+
+.itinerary-explorer-grid {
+  display: grid;
+  grid-template-columns: minmax(300px, 0.85fr) minmax(0, 1.15fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.itinerary-stop-list,
+.itinerary-map-panel {
+  min-width: 0;
+  padding: 24px;
+  background: var(--ivory);
+  border: 1px solid var(--border);
+}
+
+.explorer-panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.explorer-panel-heading h3 {
+  margin: 8px 0 0;
+  font-family: Georgia, serif;
+  font-size: 25px;
+  font-weight: 400;
+  color: var(--plum);
+}
+
+.stop-count,
+.map-location-label {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.explorer-stop {
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+  gap: 14px;
+  padding: 18px 12px;
+  text-align: left;
+  background: transparent;
+  border: 1px solid transparent;
+  border-bottom-color: var(--border);
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.explorer-stop:hover,
+.explorer-stop.selected {
+  background: #f6f1f5;
+  border-color: #e5d8e6;
+}
+
+.explorer-stop-number {
+  display: grid;
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 1px solid var(--champagne);
+  border-radius: 50%;
+  color: #98734d;
+  font-size: 11px;
+}
+
+.explorer-stop.selected .explorer-stop-number {
+  background: var(--plum);
+  border-color: var(--plum);
+  color: white;
+}
+
+.explorer-stop-content {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.explorer-stop-time {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #9b8061;
+  font-size: 10px;
+}
+
+.explorer-stop-content > strong {
+  color: var(--plum);
+  font-family: Georgia, serif;
+  font-size: 17px;
+  font-weight: 400;
+}
+
+.explorer-stop-description {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.explorer-stop-type {
+  padding: 5px 8px;
+  background: #f5eee8;
+  color: #8c796b;
+  font-size: 9px;
+  text-transform: capitalize;
+}
+
+.explorer-leg-info {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #92704d;
+  font-size: 10px;
+}
+
+.grandway-map {
+  position: relative;
+  width: 100%;
+  height: 470px;
+  overflow: hidden;
+  background: #eee8ef;
+  border: 1px solid var(--border);
+  z-index: 1;
+}
+
+.grandway-leaflet-map {
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.grandway-map-marker-wrapper {
+  background: transparent;
+  border: 0;
+}
+
+.grandway-map-marker {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 2px solid white;
+  border-radius: 50%;
+  background: var(--plum);
+  color: white;
+  box-shadow: 0 3px 12px rgba(35, 22, 42, 0.3);
+  font-size: 12px;
+  font-weight: 700;
+  transition: 0.2s ease;
+}
+
+.grandway-map-marker.selected {
+  width: 40px;
+  height: 40px;
+  background: #a17b4f;
+  box-shadow: 0 0 0 5px rgba(161, 123, 79, 0.2);
+}
+
+.selected-stop-panel {
+  margin-top: 18px;
+  padding: 18px;
+  background: #f7f2ed;
+  border-left: 3px solid var(--champagne);
+}
+
+.selected-stop-panel h4 {
+  margin: 8px 0;
+  color: var(--plum);
+  font-family: Georgia, serif;
+  font-size: 20px;
+  font-weight: 400;
+}
+
+.selected-stop-panel p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.map-loading {
+  display: flex;
+  height: 470px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #f2edf2;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.route-status {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.route-error {
+  padding: 12px;
+  margin-top: 15px;
+  background: #f8eeee;
+  color: #824f4f;
+  font-size: 12px;
+}
+
+.route-error button {
+  padding: 8px 12px;
+  margin-top: 8px;
+  background: var(--plum);
+  color: white;
+  border: 0;
+  cursor: pointer;
+}
+
+@media (max-width: 900px) {
+  .itinerary-explorer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .route-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .grandway-map {
+    height: 400px;
+  }
+}
+
+@media (max-width: 650px) {
+  .itinerary-stop-list,
+  .itinerary-map-panel {
+    padding: 16px;
+  }
+
+  .day-selector {
+    overflow-x: auto;
+    padding-bottom: 5px;
+  }
+
+  .day-selector button {
+    flex-shrink: 0;
+  }
+
+  .grandway-map {
+    height: 350px;
+  }
+}
