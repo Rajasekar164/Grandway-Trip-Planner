@@ -1,7 +1,21 @@
 import type { Metadata } from "next";
+import { Montserrat, Plus_Jakarta_Sans } from "next/font/google";
+
 import "./globals.css";
 import Header from "@/components/layout/header";
 import Footer from "@/components/layout/footer";
+
+const montserrat = Montserrat({
+  subsets: ["latin"],
+  variable: "--font-heading",
+  display: "swap",
+});
+
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-body",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: {
@@ -19,7 +33,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body>
+      <body
+        className={`${montserrat.variable} ${plusJakartaSans.variable}`}
+      >
         <Header />
         <main className="min-h-screen">{children}</main>
         <Footer />

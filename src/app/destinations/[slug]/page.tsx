@@ -1,4 +1,5 @@
-﻿import { Suspense } from "react";
+﻿
+import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ItineraryExplorer from "@/components/destinations/itinerary-explorer";
@@ -10,6 +11,14 @@ import {
 interface DestinationPageProps {
   params: Promise<{ slug: string }>;
 }
+
+const destinationImages: Record<string, string> = {
+  goa: "https://images.unsplash.com/photo-1727193119530-33131863aa4d?auto=format&fit=crop&w=1400&q=85",
+  kerala: "https://images.unsplash.com/photo-1572002265188-173c1a2f6699?auto=format&fit=crop&w=1400&q=85",
+  jaipur: "https://images.unsplash.com/photo-1524229321985-1e1989075d9b?auto=format&fit=crop&w=1400&q=85",
+  manali: "https://images.unsplash.com/photo-1618402455914-bf290015666a?auto=format&fit=crop&w=1400&q=85",
+  ooty: "https://d33m3g343o7hgb.cloudfront.net/ayatana-ooty/Experiences/Tea%20Plantation%20Walk%2CTour/4.jpg",
+};
 
 export async function generateStaticParams() {
   const destinations = await getAllDestinations();
@@ -71,6 +80,8 @@ async function DestinationContent({
     ...new Set(destination.stops.map((stop) => stop.day)),
   ].sort((a, b) => a - b);
 
+  const heroImage = destinationImages[destination.slug];
+
   return (
     <div className="destination-page">
       <div className="container">
@@ -106,9 +117,22 @@ async function DestinationContent({
             </Link>
           </div>
 
-          <div className="destination-hero-art">
-            <div className="destination-art-decoration" />
-            <span>{destination.name.toUpperCase()}</span>
+          <div
+            className="destination-hero-art destination-hero-photo"
+            style={{
+              backgroundImage: heroImage
+                ? `linear-gradient(180deg, rgba(25, 18, 30, 0.08), rgba(25, 18, 30, 0.48)), url("${heroImage}")`
+                : "linear-gradient(135deg, #45334b, #a58b76)",
+              backgroundSize: "cover",
+              backgroundPosition: "center",
+            }}
+            role="img"
+            aria-label={`${destination.name} destination landscape`}
+          >
+            <span className="destination-hero-photo-name">
+              {destination.name.toUpperCase()}
+            </span>
+
             <span className="destination-art-number">
               {String(destination.stops.length).padStart(2, "0")}
             </span>

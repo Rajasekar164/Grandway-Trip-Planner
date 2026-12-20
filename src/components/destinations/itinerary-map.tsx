@@ -19,12 +19,25 @@ interface ItineraryMapProps {
   route?: ItineraryRoute;
 }
 
-function createNumberedIcon(number: number, selected: boolean) {
+function createNumberedIcon(
+  number: number,
+  day: number,
+  selected: boolean
+) {
+  const size = selected ? 44 : 36;
+
   return L.divIcon({
     className: "grandway-map-marker-wrapper",
-    html: `<div class="grandway-map-marker ${selected ? "selected" : ""}">${number}</div>`,
-    iconSize: [36, 36],
-    iconAnchor: [18, 18],
+    html: `
+      <div
+        class="grandway-map-marker day-${day} ${selected ? "selected" : ""}"
+      >
+        ${number}
+      </div>
+    `,
+    iconSize: [size, size],
+    iconAnchor: [size / 2, size / 2],
+    popupAnchor: [0, -size / 2],
   });
 }
 
@@ -38,7 +51,10 @@ function FitMapBounds({ stops }: { stops: Stop[] }) {
       stops.map((stop) => [stop.latitude, stop.longitude])
     );
 
-    map.fitBounds(bounds, { padding: [45, 45], maxZoom: 13 });
+    map.fitBounds(bounds, {
+      padding: [45, 45],
+      maxZoom: 13,
+    });
   }, [map, stops]);
 
   return null;
@@ -101,7 +117,7 @@ export default function ItineraryMap({
             key={`${leg.fromStopId}-${leg.toStopId}`}
             positions={leg.coordinates}
             pathOptions={{
-              color: "#9b7956",
+              color: "#176B58",
               weight: 4,
               opacity: 0.85,
             }}
@@ -114,6 +130,7 @@ export default function ItineraryMap({
             position={[stop.latitude, stop.longitude]}
             icon={createNumberedIcon(
               index + 1,
+              stop.day,
               selectedStopId === stop.id
             )}
             eventHandlers={{
