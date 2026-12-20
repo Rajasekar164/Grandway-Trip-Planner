@@ -1,0 +1,23 @@
+[
+  {
+    "id": "user-001",
+    "name": "Riya Sharma",
+    "email": "riya@grandway.com",
+    "passwordHash": "$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy",
+    "role": "traveller"
+  },
+  {
+    "id": "user-002",
+    "name": "Arjun Kumar",
+    "email": "arjun@grandway.com",
+    "passwordHash": "$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy",
+    "role": "traveller"
+  },
+  {
+    "id": "user-003",
+    "name": "Grandway Agent",
+    "email": "agent@grandway.com",
+    "passwordHash": "$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy",
+    "role": "agent"
+  }
+]

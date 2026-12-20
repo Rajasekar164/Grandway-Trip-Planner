@@ -1,69 +1,181 @@
-import Image from "next/image";
+import Link from "next/link";
+import {
+  ArrowDown,
+  ArrowRight,
+  Compass,
+  Globe2,
+  ShieldCheck,
+  Sparkles,
+} from "lucide-react";
+import DestinationGrid from "@/components/destinations/destination-grid";
 
-export default function Home() {
+const highlights = [
+  {
+    icon: Globe2,
+    title: "Extraordinary places",
+    description: "Discover destinations worth travelling for.",
+  },
+  {
+    icon: Compass,
+    title: "Thoughtful itineraries",
+    description: "Explore journeys designed around experiences.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Secure bookings",
+    description: "Book your next adventure with confidence.",
+  },
+];
+
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <>
+      <section className="hero-section">
+        <div className="hero-background-shape" />
+
+        <div className="container hero-content">
+          <div className="hero-copy">
+            <div className="eyebrow">
+              <Sparkles size={15} />
+              YOUR NEXT CHAPTER STARTS HERE
+            </div>
+
+            <h1>
+              The world is
+              <br />
+              waiting <span>for you.</span>
+            </h1>
+
+            <p className="hero-description">
+              Find beautiful places, discover meaningful experiences
+              and create journeys that stay with you forever.
+            </p>
+
+            <div className="hero-actions">
+              <Link href="#destinations" className="primary-button">
+                Discover destinations
+                <ArrowRight size={18} />
+              </Link>
+
+              <Link href="/destinations/goa" className="text-button">
+                Explore Goa
+              </Link>
+            </div>
+
+            <div className="hero-note">
+              <span className="hero-note-line" />
+              YOUR JOURNEY. YOUR STORY. YOUR GRANDWAY.
+            </div>
+          </div>
+
+          <div className="hero-art">
+            <div className="hero-orbit hero-orbit-one" />
+            <div className="hero-orbit hero-orbit-two" />
+            <div className="hero-sun" />
+
+            <div className="hero-landscape">
+              <div className="mountain mountain-back" />
+              <div className="mountain mountain-front" />
+              <div className="landscape-water" />
+            </div>
+
+            <div className="hero-art-label">
+              <span>01 / DISCOVER</span>
+              <strong>Beyond the ordinary.</strong>
+            </div>
+
+            <div className="floating-location">
+              <Compass size={19} />
+              <span>
+                <strong>Find your way</strong>
+                <small>Adventure begins here</small>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <a href="#destinations" className="scroll-indicator">
+          SCROLL TO EXPLORE
+          <ArrowDown size={15} />
+        </a>
+      </section>
+
+      <section className="highlights-section">
+        <div className="container highlights-grid">
+          {highlights.map((item) => {
+            const Icon = item.icon;
+
+            return (
+              <div className="highlight-item" key={item.title}>
+                <div className="highlight-icon">
+                  <Icon size={23} />
+                </div>
+
+                <div>
+                  <h3>{item.title}</h3>
+                  <p>{item.description}</p>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      <section id="destinations" className="destinations-section">
+        <div className="container">
+          <div className="section-heading">
+            <div>
+              <span className="section-eyebrow">
+                THE WORLD, HANDPICKED
+              </span>
+
+              <h2>
+                Find your <span>somewhere.</span>
+              </h2>
+
+              <p>
+                From coastal escapes to mountain retreats,
+                your next unforgettable journey starts here.
+              </p>
+            </div>
+
+            <div className="collection-count">
+              <strong>05</strong>
+              <span>
+                DESTINATIONS
+                <br />
+                TO DISCOVER
+              </span>
+            </div>
+          </div>
+
+          <DestinationGrid />
+        </div>
+      </section>
+
+      <section className="closing-section">
+        <div className="container closing-content">
+          <span className="section-eyebrow">
+            MAKE IT A JOURNEY
+          </span>
+
+          <h2>
+            Don&apos;t just see the world.
+            <br />
+            <span>Feel it.</span>
+          </h2>
+
+          <p>
+            Every destination has a story. Find the one
+            that&apos;s waiting to become yours.
           </p>
+
+          <Link href="#destinations" className="primary-button">
+            Start exploring
+            <ArrowRight size={18} />
+          </Link>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+      </section>
+    </>
   );
 }

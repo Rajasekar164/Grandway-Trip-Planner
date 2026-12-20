@@ -1,0 +1,372 @@
+[
+  {
+    "slug": "goa",
+    "name": "Goa",
+    "country": "India",
+    "state": "Goa",
+    "description": "Discover the perfect blend of golden beaches, Portuguese heritage, coastal cuisine and unforgettable sunsets. Explore North Goa and South Goa through a carefully planned three-day journey.",
+    "shortDescription": "Golden beaches, vibrant nightlife and Portuguese heritage.",
+    "pricePerNight": 4500,
+    "currency": "INR",
+    "image": "/images/goa.jpg",
+    "featured": true,
+    "stops": [
+      {
+        "id": "goa-1",
+        "name": "Calangute Beach",
+        "description": "Explore one of Goa's most popular beaches.",
+        "type": "beach",
+        "day": 1,
+        "time": "09:00",
+        "latitude": 15.5440,
+        "longitude": 73.7550
+      },
+      {
+        "id": "goa-2",
+        "name": "Fort Aguada",
+        "description": "Discover the historic Portuguese fort overlooking the Arabian Sea.",
+        "type": "attraction",
+        "day": 1,
+        "time": "14:00",
+        "latitude": 15.4920,
+        "longitude": 73.7730
+      },
+      {
+        "id": "goa-3",
+        "name": "Basilica of Bom Jesus",
+        "description": "Visit the UNESCO World Heritage church in Old Goa.",
+        "type": "attraction",
+        "day": 2,
+        "time": "09:30",
+        "latitude": 15.5009,
+        "longitude": 73.9110
+      },
+      {
+        "id": "goa-4",
+        "name": "Se Cathedral",
+        "description": "Explore one of the largest churches in Asia.",
+        "type": "attraction",
+        "day": 2,
+        "time": "13:30",
+        "latitude": 15.5030,
+        "longitude": 73.9120
+      },
+      {
+        "id": "goa-5",
+        "name": "Palolem Beach",
+        "description": "Relax along a beautiful crescent-shaped beach in South Goa.",
+        "type": "beach",
+        "day": 3,
+        "time": "09:00",
+        "latitude": 15.0100,
+        "longitude": 74.0230
+      },
+      {
+        "id": "goa-6",
+        "name": "Cola Beach",
+        "description": "Enjoy a peaceful coastal landscape and scenic lagoon.",
+        "type": "nature",
+        "day": 3,
+        "time": "14:00",
+        "latitude": 15.0350,
+        "longitude": 73.9710
+      }
+    ]
+  },
+  {
+    "slug": "kerala",
+    "name": "Kerala",
+    "country": "India",
+    "state": "Kerala",
+    "description": "Experience Kerala's lush landscapes, tranquil backwaters, tea gardens and traditional culture through an unforgettable three-day escape.",
+    "shortDescription": "Backwaters, tea gardens and tropical beauty.",
+    "pricePerNight": 5200,
+    "currency": "INR",
+    "image": "/images/kerala.jpg",
+    "featured": true,
+    "stops": [
+      {
+        "id": "kerala-1",
+        "name": "Alleppey Backwaters",
+        "description": "Experience Kerala's famous network of tranquil waterways.",
+        "type": "nature",
+        "day": 1,
+        "time": "09:00",
+        "latitude": 9.4981,
+        "longitude": 76.3388
+      },
+      {
+        "id": "kerala-2",
+        "name": "Alappuzha Beach",
+        "description": "Enjoy the coastal scenery and historic pier.",
+        "type": "beach",
+        "day": 1,
+        "time": "15:00",
+        "latitude": 9.4900,
+        "longitude": 76.3220
+      },
+      {
+        "id": "kerala-3",
+        "name": "Mattupetty Dam",
+        "description": "Explore the beautiful reservoir surrounded by hills.",
+        "type": "nature",
+        "day": 2,
+        "time": "09:00",
+        "latitude": 10.1190,
+        "longitude": 77.1280
+      },
+      {
+        "id": "kerala-4",
+        "name": "Tea Museum Munnar",
+        "description": "Discover the history and production of Munnar tea.",
+        "type": "attraction",
+        "day": 2,
+        "time": "14:00",
+        "latitude": 10.0889,
+        "longitude": 77.0595
+      },
+      {
+        "id": "kerala-5",
+        "name": "Eravikulam National Park",
+        "description": "Discover the mountain ecosystem and natural beauty.",
+        "type": "nature",
+        "day": 3,
+        "time": "09:00",
+        "latitude": 10.1870,
+        "longitude": 77.0590
+      },
+      {
+        "id": "kerala-6",
+        "name": "Top Station",
+        "description": "Enjoy spectacular panoramic mountain views.",
+        "type": "viewpoint",
+        "day": 3,
+        "time": "14:00",
+        "latitude": 10.1250,
+        "longitude": 77.2480
+      }
+    ]
+  },
+  {
+    "slug": "jaipur",
+    "name": "Jaipur",
+    "country": "India",
+    "state": "Rajasthan",
+    "description": "Explore Rajasthan's royal heritage through magnificent palaces, historic forts, colourful markets and traditional architecture.",
+    "shortDescription": "Royal palaces, magnificent forts and rich culture.",
+    "pricePerNight": 3800,
+    "currency": "INR",
+    "image": "/images/jaipur.jpg",
+    "featured": true,
+    "stops": [
+      {
+        "id": "jaipur-1",
+        "name": "Hawa Mahal",
+        "description": "Discover Jaipur's iconic Palace of Winds.",
+        "type": "attraction",
+        "day": 1,
+        "time": "09:00",
+        "latitude": 26.9239,
+        "longitude": 75.8267
+      },
+      {
+        "id": "jaipur-2",
+        "name": "City Palace",
+        "description": "Explore royal courtyards and museum collections.",
+        "type": "attraction",
+        "day": 1,
+        "time": "13:00",
+        "latitude": 26.9258,
+        "longitude": 75.8237
+      },
+      {
+        "id": "jaipur-3",
+        "name": "Amber Fort",
+        "description": "Visit the magnificent hilltop fort and palace.",
+        "type": "attraction",
+        "day": 2,
+        "time": "09:00",
+        "latitude": 26.9855,
+        "longitude": 75.8513
+      },
+      {
+        "id": "jaipur-4",
+        "name": "Jal Mahal",
+        "description": "Admire the beautiful palace situated in Man Sagar Lake.",
+        "type": "attraction",
+        "day": 2,
+        "time": "15:00",
+        "latitude": 26.9530,
+        "longitude": 75.8460
+      },
+      {
+        "id": "jaipur-5",
+        "name": "Jantar Mantar",
+        "description": "Explore the historic astronomical observatory.",
+        "type": "attraction",
+        "day": 3,
+        "time": "09:00",
+        "latitude": 26.9248,
+        "longitude": 75.8246
+      },
+      {
+        "id": "jaipur-6",
+        "name": "Johari Bazaar",
+        "description": "Discover traditional jewellery and colourful shopping streets.",
+        "type": "shopping",
+        "day": 3,
+        "time": "14:00",
+        "latitude": 26.9196,
+        "longitude": 75.8267
+      }
+    ]
+  },
+  {
+    "slug": "manali",
+    "name": "Manali",
+    "country": "India",
+    "state": "Himachal Pradesh",
+    "description": "Escape into the Himalayas with breathtaking mountain landscapes, riverside adventures, peaceful valleys and unforgettable alpine experiences.",
+    "shortDescription": "Himalayan mountains, rivers and adventure.",
+    "pricePerNight": 4900,
+    "currency": "INR",
+    "image": "/images/manali.jpg",
+    "featured": true,
+    "stops": [
+      {
+        "id": "manali-1",
+        "name": "Hadimba Devi Temple",
+        "description": "Visit the historic temple surrounded by cedar forests.",
+        "type": "temple",
+        "day": 1,
+        "time": "09:00",
+        "latitude": 32.2432,
+        "longitude": 77.1892
+      },
+      {
+        "id": "manali-2",
+        "name": "Old Manali",
+        "description": "Explore charming mountain streets and cafes.",
+        "type": "attraction",
+        "day": 1,
+        "time": "14:00",
+        "latitude": 32.2574,
+        "longitude": 77.1802
+      },
+      {
+        "id": "manali-3",
+        "name": "Solang Valley",
+        "description": "Experience mountain scenery and outdoor adventures.",
+        "type": "adventure",
+        "day": 2,
+        "time": "09:00",
+        "latitude": 32.3166,
+        "longitude": 77.1551
+      },
+      {
+        "id": "manali-4",
+        "name": "Atal Tunnel Viewpoint",
+        "description": "Discover spectacular Himalayan mountain landscapes.",
+        "type": "viewpoint",
+        "day": 2,
+        "time": "14:00",
+        "latitude": 32.3650,
+        "longitude": 77.1500
+      },
+      {
+        "id": "manali-5",
+        "name": "Vashisht Temple",
+        "description": "Visit the traditional temple and nearby village.",
+        "type": "temple",
+        "day": 3,
+        "time": "09:00",
+        "latitude": 32.2515,
+        "longitude": 77.1930
+      },
+      {
+        "id": "manali-6",
+        "name": "Jogini Waterfall",
+        "description": "Enjoy a scenic walk to the beautiful waterfall.",
+        "type": "nature",
+        "day": 3,
+        "time": "13:00",
+        "latitude": 32.2580,
+        "longitude": 77.2020
+      }
+    ]
+  },
+  {
+    "slug": "ooty",
+    "name": "Ooty",
+    "country": "India",
+    "state": "Tamil Nadu",
+    "description": "Discover the charm of the Nilgiris through rolling tea estates, botanical gardens, scenic lakes and beautiful mountain viewpoints.",
+    "shortDescription": "Tea estates, mountain views and peaceful lakes.",
+    "pricePerNight": 3200,
+    "currency": "INR",
+    "image": "/images/ooty.jpg",
+    "featured": true,
+    "stops": [
+      {
+        "id": "ooty-1",
+        "name": "Ooty Botanical Gardens",
+        "description": "Explore beautiful gardens and diverse plant collections.",
+        "type": "nature",
+        "day": 1,
+        "time": "09:00",
+        "latitude": 11.4111,
+        "longitude": 76.7110
+      },
+      {
+        "id": "ooty-2",
+        "name": "Ooty Lake",
+        "description": "Enjoy the scenic lake and boating activities.",
+        "type": "nature",
+        "day": 1,
+        "time": "14:00",
+        "latitude": 11.4064,
+        "longitude": 76.6950
+      },
+      {
+        "id": "ooty-3",
+        "name": "Doddabetta Peak",
+        "description": "Experience panoramic views of the Nilgiri mountains.",
+        "type": "viewpoint",
+        "day": 2,
+        "time": "09:00",
+        "latitude": 11.4000,
+        "longitude": 76.7350
+      },
+      {
+        "id": "ooty-4",
+        "name": "Tea Factory and Museum",
+        "description": "Learn about tea production and local tea culture.",
+        "type": "attraction",
+        "day": 2,
+        "time": "13:00",
+        "latitude": 11.4110,
+        "longitude": 76.7350
+      },
+      {
+        "id": "ooty-5",
+        "name": "Pykara Lake",
+        "description": "Discover a peaceful lake surrounded by forested hills.",
+        "type": "nature",
+        "day": 3,
+        "time": "09:00",
+        "latitude": 11.4632,
+        "longitude": 76.5750
+      },
+      {
+        "id": "ooty-6",
+        "name": "Pykara Waterfalls",
+        "description": "Enjoy the natural beauty of the Pykara waterfalls.",
+        "type": "nature",
+        "day": 3,
+        "time": "13:00",
+        "latitude": 11.4640,
+        "longitude": 76.5900
+      }
+    ]
+  }
+]
