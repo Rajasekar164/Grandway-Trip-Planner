@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useRef, useState } from "react";
@@ -28,7 +29,13 @@ export default function LiveFlightCard({
   const [secondsAgo, setSecondsAgo] = useState(0);
   const [notificationsEnabled, setNotificationsEnabled] = useState(false);
   const [notificationMessage, setNotificationMessage] = useState("");
+
   const previousFlight = useRef<FlightEvent | null>(null);
+  const notificationsEnabledRef = useRef(false);
+
+  useEffect(() => {
+    notificationsEnabledRef.current = notificationsEnabled;
+  }, [notificationsEnabled]);
 
   useEffect(() => {
     const source = new EventSource(
@@ -52,15 +59,19 @@ export default function LiveFlightCard({
         const nextFlight = JSON.parse(event.data) as FlightEvent;
         const previous = previousFlight.current;
 
-        if (previous && notificationsEnabled) {
+        if (previous && notificationsEnabledRef.current) {
           const changes: string[] = [];
 
           if (previous.gate !== nextFlight.gate) {
             changes.push(`Gate changed to ${nextFlight.gate}`);
           }
 
+          if (previous.terminal !== nextFlight.terminal) {
+            changes.push(`Terminal changed to ${nextFlight.terminal}`);
+          }
+
           if (previous.status !== nextFlight.status) {
-            changes.push(`Status: ${nextFlight.status}`);
+            changes.push(`Flight status: ${nextFlight.status}`);
           }
 
           if (changes.length > 0) {
@@ -103,7 +114,7 @@ export default function LiveFlightCard({
       window.removeEventListener("online", handleOnline);
       window.removeEventListener("offline", handleOffline);
     };
-  }, [bookingId, notificationsEnabled]);
+  }, [bookingId]);
 
   useEffect(() => {
     const timer = window.setInterval(() => {
@@ -138,11 +149,14 @@ export default function LiveFlightCard({
         : Notification.permission;
 
     if (permission === "granted") {
-      setNotificationsEnabled((current) => !current);
+      const nextValue = !notificationsEnabled;
+      notificationsEnabledRef.current = nextValue;
+      setNotificationsEnabled(nextValue);
+
       setNotificationMessage(
-        notificationsEnabled
-          ? "Notifications turned off."
-          : "Flight notifications enabled."
+        nextValue
+          ? "Flight notifications enabled."
+          : "Notifications turned off."
       );
     } else {
       setNotificationMessage(
@@ -281,6 +295,7 @@ export default function LiveFlightCard({
               ) : (
                 <WifiOff size={14} className="text-amber-600" />
               )}
+
               {connection === "offline"
                 ? "Connection lost. Showing the last received update."
                 : `Updated ${secondsAgo} seconds ago`}
@@ -299,9 +314,7 @@ export default function LiveFlightCard({
             ) : (
               <BellOff size={16} />
             )}
-            {notificationsEnabled
-              ? "Notifications on"
-              : "Notify me"}
+            {notificationsEnabled ? "Notifications on" : "Notify me"}
           </button>
 
           <div className="flex items-center gap-2 text-xs text-gray-400">
