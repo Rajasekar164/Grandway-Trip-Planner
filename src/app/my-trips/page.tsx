@@ -1,4 +1,3 @@
-
 import { Suspense } from "react";
 import Link from "next/link";
 import {
@@ -13,6 +12,7 @@ import {
 import { requireRole } from "@/lib/auth/authorization";
 import { getBookingsByUserId } from "@/lib/data/bookings";
 import { getAllDestinations } from "@/lib/data/destinations";
+import LiveFlightCard from "@/components/flights/live-flight-card";
 
 const currencyFormatter = new Intl.NumberFormat("en-IN", {
   style: "currency",
@@ -60,10 +60,31 @@ async function MyTripsContent() {
       new Date(a.createdAt).getTime()
   );
 
+  const paidBookings = bookings.filter(
+    (booking) => booking.status === "paid"
+  );
+
+  const upcomingJourneys = paidBookings.filter((booking) => {
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    const dates = booking.hotels?.map(
+      (hotel) => hotel.checkInDate
+    ) ?? [];
+
+    if (dates.length === 0) {
+      return true;
+    }
+
+    return dates.some((date) => {
+      const checkIn = new Date(`${date}T00:00:00`);
+      return !Number.isNaN(checkIn.getTime()) && checkIn >= today;
+    });
+  });
+
   return (
     <main className="min-h-screen bg-[#F5F7F4] px-5 py-10 md:px-10">
       <div className="mx-auto max-w-7xl">
-        {/* Page heading */}
         <section className="mb-10">
           <div className="mb-3 flex items-center gap-2 text-sm font-semibold tracking-widest text-emerald-700">
             <Plane size={17} />
@@ -80,7 +101,6 @@ async function MyTripsContent() {
           </p>
         </section>
 
-        {/* Booking overview */}
         <section className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
           <div className="rounded-2xl border border-emerald-900/10 bg-white p-6 shadow-sm">
             <Ticket className="mb-4 text-emerald-700" size={23} />
@@ -94,7 +114,7 @@ async function MyTripsContent() {
             <CalendarDays className="mb-4 text-emerald-700" size={23} />
             <p className="text-sm text-gray-500">Paid bookings</p>
             <p className="mt-2 text-3xl font-bold text-[#103C34]">
-              {bookings.filter((booking) => booking.status === "paid").length}
+              {paidBookings.length}
             </p>
           </div>
 
@@ -102,13 +122,12 @@ async function MyTripsContent() {
             <Plane className="mb-4 text-emerald-700" size={23} />
             <p className="text-sm text-gray-500">Upcoming journeys</p>
             <p className="mt-2 text-3xl font-bold text-[#103C34]">
-              {bookings.filter((booking) => booking.status === "paid").length}
+              {upcomingJourneys.length}
             </p>
           </div>
         </section>
 
-        {/* Booking history */}
-        <section className="overflow-hidden rounded-2xl border border-emerald-900/10 bg-white shadow-sm">
+        <section className="mb-8 overflow-hidden rounded-2xl border border-emerald-900/10 bg-white shadow-sm">
           <div className="border-b border-gray-100 p-6">
             <h2 className="text-xl font-bold text-[#103C34]">
               Your reservations
@@ -129,7 +148,7 @@ async function MyTripsContent() {
               </h3>
 
               <p className="mx-auto mt-3 max-w-md text-sm leading-7 text-gray-500">
-                You haven't booked any trips yet. Explore our
+                You haven&apos;t booked any trips yet. Explore our
                 destinations, discover your favourite places and
                 start planning your next journey.
               </p>
@@ -155,7 +174,7 @@ async function MyTripsContent() {
                     className="p-6 transition hover:bg-emerald-50/30"
                   >
                     <div className="flex flex-col justify-between gap-5 md:flex-row md:items-center">
-                      <div>
+                      <div className="min-w-0">
                         <div className="mb-2 flex items-center gap-2 text-sm text-gray-500">
                           <MapPin size={15} />
                           {destination?.state ?? "Destination"}
@@ -165,7 +184,7 @@ async function MyTripsContent() {
                           {destination?.name ?? booking.destinationSlug}
                         </h3>
 
-                        <p className="mt-2 text-sm text-gray-500">
+                        <p className="mt-2 break-all text-sm text-gray-500">
                           Booking ID: {booking.id}
                         </p>
 
@@ -198,6 +217,35 @@ async function MyTripsContent() {
             </div>
           )}
         </section>
+
+        {paidBookings.length > 0 && (
+          <section>
+            <div className="mb-5">
+              <div className="mb-2 flex items-center gap-2 text-sm font-semibold tracking-widest text-emerald-700">
+                <Plane size={17} />
+                TRAVEL UPDATES
+              </div>
+
+              <h2 className="text-2xl font-extrabold text-[#103C34]">
+                Your flight information
+              </h2>
+
+              <p className="mt-2 text-sm text-gray-500">
+                Follow simulated flight updates, gate changes and
+                connection status.
+              </p>
+            </div>
+
+            <div className="space-y-5">
+              {paidBookings.map((booking) => (
+                <LiveFlightCard
+                  key={booking.id}
+                  bookingId={booking.id}
+                />
+              ))}
+            </div>
+          </section>
+        )}
       </div>
     </main>
   );

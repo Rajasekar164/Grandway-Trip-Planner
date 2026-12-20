@@ -3,13 +3,16 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { useRouter, usePathname } from "next/navigation";
+import { usePathname } from "next/navigation";
 import {
   Compass,
   Menu,
   UserRound,
   LogOut,
+  ShoppingBag,
 } from "lucide-react";
+
+import { useCart } from "@/context/cart-context";
 
 interface HeaderUser {
   id: string;
@@ -26,14 +29,22 @@ interface SessionResponse {
 }
 
 export default function Header() {
-  const router = useRouter();
   const pathname = usePathname();
+
+  const { cartCount, isLoaded } = useCart();
 
   const [user, setUser] = useState<HeaderUser | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [isLoggingOut, setIsLoggingOut] = useState(false);
 
-  // Retrieve the current authenticated session.
+  // Prevent server/client hydration mismatch.
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
+
+  // Retrieve authenticated session.
   useEffect(() => {
     let active = true;
 
@@ -73,7 +84,7 @@ export default function Header() {
     };
   }, [pathname]);
 
-  // Logout the current account.
+  // Logout.
   async function handleLogout() {
     if (isLoggingOut) return;
 
@@ -91,10 +102,7 @@ export default function Header() {
         throw new Error(result.message || "Logout failed.");
       }
 
-      // Clear the client-side account information.
       setUser(null);
-
-      // Reload the homepage with the cleared session cookie.
       window.location.replace("/");
     } catch (error) {
       console.error("Logout error:", error);
@@ -102,24 +110,25 @@ export default function Header() {
     }
   }
 
-  // Close the mobile navigation.
   function closeMobileMenu() {
     document
       .getElementById("mobile-navigation")
       ?.classList.remove("mobile-open");
   }
 
-  // Choose the dashboard based on account role.
   const dashboardLink =
     user?.role === "agent" ? "/agent" : "/my-trips";
 
   const dashboardLabel =
     user?.role === "agent" ? "Agent Dashboard" : "My Trips";
 
+  // Keep the first server and browser render identical.
+  const displayedCartCount =
+    isMounted && isLoaded ? cartCount : 0;
+
   return (
     <header className="site-header">
       <div className="container header-inner">
-
         {/* Grandway logo */}
         <Link href="/" className="brand">
           <span className="brand-icon">
@@ -145,8 +154,26 @@ export default function Header() {
           )}
         </nav>
 
-        {/* Account actions */}
+        {/* Account and cart actions */}
         <div className="header-actions">
+          {/* Shopping cart */}
+          <Link
+            href="/cart"
+            className="relative inline-flex items-center justify-center rounded-xl border border-[#DCE4DF] p-3 text-[#103C34] transition hover:bg-[#F0F5F1]"
+            aria-label="Shopping cart"
+          >
+            <ShoppingBag size={20} />
+
+            {displayedCartCount > 0 && (
+              <span className="absolute -right-2 -top-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#176B58] px-1 text-[11px] font-bold text-white">
+                {displayedCartCount > 99
+                  ? "99+"
+                  : displayedCartCount}
+              </span>
+            )}
+          </Link>
+
+          {/* Account */}
           {isLoading ? (
             <span className="login-link" aria-label="Loading account">
               Loading...
@@ -212,14 +239,20 @@ export default function Header() {
           Destinations
         </Link>
 
+        <Link href="/cart" onClick={closeMobileMenu}>
+          <ShoppingBag size={16} className="inline mr-2" />
+          My Cart
+          {isMounted && isLoaded && ` (${cartCount})`}
+        </Link>
+
         {!isLoading && user && (
           <Link href={dashboardLink} onClick={closeMobileMenu}>
             {dashboardLabel}
           </Link>
         )}
 
-        {!isLoading && (
-          user ? (
+        {!isLoading &&
+          (user ? (
             <button
               type="button"
               onClick={() => {
@@ -235,8 +268,7 @@ export default function Header() {
             <Link href="/login" onClick={closeMobileMenu}>
               Sign in
             </Link>
-          )
-        )}
+          ))}
       </nav>
     </header>
   );

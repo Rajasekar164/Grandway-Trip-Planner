@@ -1,3 +1,4 @@
+
 export type Role = "traveller" | "agent";
 
 export type BookingStatus = "pending" | "paid" | "failed";
@@ -46,6 +47,18 @@ export interface User {
   role: Role;
 }
 
+export interface HotelBookingItem {
+  hotelId: string;
+  hotelName: string;
+  destinationSlug: string;
+  pricePerNight: number;
+  rooms: number;
+  checkInDate: string;
+  checkOutDate: string;
+  nights: number;
+  subtotal: number;
+}
+
 export interface Booking {
   id: string;
   userId: string;
@@ -53,6 +66,7 @@ export interface Booking {
   nights: number;
   amount: number;
   status: BookingStatus;
+  hotels?: HotelBookingItem[];
   orderId?: string;
   paymentId?: string;
   createdAt: string;

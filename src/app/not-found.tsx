@@ -17,10 +17,21 @@ export default function NotFound() {
         Let&apos;s help you find another adventure.
       </p>
 
-      <Link href="/" className="primary-button">
-        <ArrowLeft size={18} />
+      
+      <Link
+        href="/"
+        className="primary-button"
+        style={{
+          borderRadius: "16px",
+          boxShadow: "0 6px 18px rgba(16, 60, 52, 0.22)",
+          transition: "all 0.25s ease",
+          overflow: "hidden",
+        }}
+      >
+      <ArrowLeft size={18} />
         Return home
       </Link>
+
     </section>
   );
 }

@@ -1,9 +1,12 @@
+
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Montserrat, Plus_Jakarta_Sans } from "next/font/google";
 
 import "./globals.css";
 import Header from "@/components/layout/header";
 import Footer from "@/components/layout/footer";
+import { CartProvider } from "@/context/cart-context";
 
 const montserrat = Montserrat({
   subsets: ["latin"],
@@ -36,9 +39,15 @@ export default function RootLayout({
       <body
         className={`${montserrat.variable} ${plusJakartaSans.variable}`}
       >
-        <Header />
-        <main className="min-h-screen">{children}</main>
-        <Footer />
+        <CartProvider>
+          <Suspense fallback={<div className="h-20" />}>
+            <Header />
+          </Suspense>
+
+          <main className="min-h-screen">{children}</main>
+
+          <Footer />
+        </CartProvider>
       </body>
     </html>
   );
